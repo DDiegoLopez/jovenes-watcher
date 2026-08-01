@@ -1,0 +1,10 @@
+name = "jcf-watcher"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "JCF_STATE"
+id = "f5e4b4a7e4df4acda763cf032c6d2fd6"
