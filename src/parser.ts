@@ -43,12 +43,24 @@ export function snapshotFromEstados(estados: EstadoStatus[]): EstadoSnapshot {
   return snapshot;
 }
 
+export const ESTADO_CLOSED = { status: 0, lstatus: "No disponible" } as const;
+
+export function isEstadoOpen(s: { status: number; lstatus: string }): boolean {
+  return s.status === 1;
+}
+
 export function estadoOpened(
   prev: { status: number; lstatus: string } | undefined,
   curr: { status: number; lstatus: string },
 ): boolean {
   if (!prev) return false;
-  if (prev.status === 0 && curr.status === 1) return true;
-  if (prev.lstatus === "No disponible" && curr.lstatus !== "No disponible") return true;
-  return false;
+  return isEstadoOpen(curr) && !isEstadoOpen(prev);
+}
+
+export function closeSnapshot(snapshot: EstadoSnapshot): EstadoSnapshot {
+  const closed: EstadoSnapshot = {};
+  for (const [key, val] of Object.entries(snapshot)) {
+    closed[key] = { ...val, ...ESTADO_CLOSED };
+  }
+  return closed;
 }
