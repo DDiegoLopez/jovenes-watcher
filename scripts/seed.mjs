@@ -16,18 +16,18 @@ const res = await fetch(
 const text = await res.text();
 
 const condStatus = text.match(/cond_status:\s*'(\d+)'/)?.[1];
+const CLOSED = { status: 0, lstatus: "No disponible" };
+
 const estados = [...text.matchAll(
   /idedo:\s*(\d+),\s*status:\s*(\d+),\s*lstatus:\s*'([^']+)',\s*edo:\s*'([^']+)'/g,
-)].map(([, idedo, status, lstatus, edo]) => ({
+)].map(([, idedo, , , edo]) => ({
   idedo: Number(idedo),
-  status: Number(status),
-  lstatus,
   edo,
 }));
 
 const snapshot = {};
 for (const e of estados) {
-  snapshot[String(e.idedo)] = { status: e.status, lstatus: e.lstatus, edo: e.edo };
+  snapshot[String(e.idedo)] = { ...CLOSED, edo: e.edo };
 }
 
 function kvPut(key, value) {

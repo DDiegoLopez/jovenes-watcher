@@ -1,4 +1,5 @@
 import {
+  closeSnapshot,
   estadoOpened,
   parseInicio,
   snapshotFromEstados,
@@ -51,7 +52,10 @@ async function handleFarewell(env: Env, nextOpenDate: string, today: Date): Prom
 
   await env.JCF_STATE.put("farewell_sent_for", nextOpenDate);
   await env.JCF_STATE.put("next_open_date", newNextDate);
-  console.log(`Farewell sent. next_open_date updated to ${newNextDate}`);
+
+  const prevSnapshot = await loadSnapshot(env);
+  await saveSnapshot(env, closeSnapshot(prevSnapshot));
+  console.log(`Farewell sent. next_open_date updated to ${newNextDate}, snapshot reset to closed`);
 }
 
 async function checkAndNotify(env: Env): Promise<void> {
